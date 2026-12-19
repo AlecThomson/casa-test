@@ -30,6 +30,10 @@ jobs:
           python-version: "3.x"
 
       - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          # Keep the downloaded wheels too, so a cache hit installs without PyPI
+          prune-cache: false
 
       - uses: pre-commit/action@v3.0.1
         with:
@@ -65,6 +69,10 @@ jobs:
           allow-prereleases: true
 
       - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          # Keep the downloaded wheels too, so a cache hit installs without PyPI
+          prune-cache: false
 
       - name: Install package
         run: uv sync
